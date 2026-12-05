@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>株式会社Re-raise｜トップページ（デザイン案 A v3）</title>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+html,body{background:#fff}
+/* =========================================================
+   A案 v3（2026-12-05 打ち合わせ反映）
+   - 実ロゴ（ネイビー #13294B／グレー #737373）に合わせた配色
+   - 4事業、採用は非表示（問い合わせに統合）、お知らせ1件
+   - 動き: Motion.dev（入場・スクロール表示・ロゴ帯・カーソル追従）＋背景の幾何学（canvas）
+   ========================================================= */
+:root{
+  --navy:#13294B;
+  --navy-deep:#0B1A33;
+  --gray:#737373;
+  --blue:#1F5FAE;
+  --sky:#4F8FCB;
+  --text:#1B2333;
+  --muted:#5A6478;
+  --line:#DCE2EC;
+  --bg-soft:#F4F6FA;
+  --g-navy:linear-gradient(90deg,#13294B,#22427A);
+  --g-blue:linear-gradient(90deg,#1F5FAE,#2F78C8);
+  --g-sky:linear-gradient(90deg,#4F8FCB,#7BAEDD);
+  --shadow:0 0 16px rgba(11,26,51,.2);
+  --en:"Figtree",sans-serif;
+  --ja:"Noto Sans JP",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--ja);color:var(--text);font-size:16px;line-height:1.6;letter-spacing:.1em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.inner{width:min(1120px,100% - 40px);margin-inline:auto}
+
+/* ---------- 提案用の帯（背景の切り替え） ---------- */
+.mock-note{position:relative;z-index:70;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 16px;background:var(--navy-deep);color:#C9D3E3;font-size:12px;padding:6px 16px;letter-spacing:.05em}
+.mock-note .sw{display:inline-flex;gap:6px;align-items:center}
+.mock-note button{font:inherit;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:2px 12px;cursor:pointer;min-height:26px}
+.mock-note button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+
+/* ---------- ヘッダー ---------- */
+header{position:fixed;top:var(--note,30px);left:0;right:0;z-index:50;height:88px;padding:0 30px;display:flex;align-items:center;justify-content:space-between;color:#fff;transition:background .3s,color .3s,top .3s}
+header.is-scrolled{top:0;background:rgba(255,255,255,.9);color:var(--text);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(11,26,51,.06)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .mark{height:38px;width:auto}
+.logo .word{height:22px;width:auto}
+.logo .c{display:none}
+header.is-scrolled .logo .w{display:none}
+header.is-scrolled .logo .c{display:block}
+.gnav ul{display:flex;gap:30px;list-style:none}
+.gnav a{display:block;font-size:15px;font-weight:700;letter-spacing:.1em;padding:8px 0;position:relative}
+.gnav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.gnav a:hover::after{transform:scaleX(1);transform-origin:left}
+.menu-btn{display:none;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer}
+@media (max-width:1100px){
+  header{height:60px;padding:0 16px}
+  .logo .mark{height:30px}.logo .word{height:17px}
+  .gnav{display:none;position:fixed;inset:60px 0 auto 0;background:#fff;color:var(--text);padding:8px 20px 24px;box-shadow:0 12px 24px rgba(11,26,51,.12)}
+  .gnav.open{display:block}
+  .gnav ul{flex-direction:column;gap:0}
+  .gnav a{padding:14px 0;border-bottom:1px solid var(--line)}
+  .gnav a::after{display:none}
+  .menu-btn{display:inline-flex;align-items:center;justify-content:center}
+}
+
+/* ---------- KV ---------- */
+.kv{position:relative;height:100vh;min-height:680px;max-height:980px;color:#fff;overflow:hidden;background:#13294B}
+.kv-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 78% 28%,rgba(123,174,221,.32),transparent 55%),linear-gradient(135deg,#5A6F93 0%,#22395F 52%,#0F2244 100%)}
+.kv-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;opacity:0;transition:opacity 1s}
+.kv[data-bg="b"] .kv-video{opacity:1}
+.kv-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,26,51,.35),rgba(11,26,51,.15) 40%,rgba(11,26,51,.55))}
+.kv[data-bg="b"] .kv-scrim{background:linear-gradient(90deg,rgba(11,26,51,.78),rgba(11,26,51,.35) 60%,rgba(11,26,51,.55))}
+#geo{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.kv[data-bg="b"] #geo{opacity:.45}
+.kv-body{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:1fr 360px;gap:48px;align-items:center}
+.kv-title{font-family:var(--en);font-weight:800;font-size:86px;line-height:1.08;letter-spacing:.04em}
+.kv-title span{display:block}
+.kv-desc{margin-top:24px}
+.kv-desc span{display:inline-block;background:#fff;color:var(--navy);font-size:18px;font-weight:700;padding:3px 20px;letter-spacing:.1em}
+.kv-desc span + br + span{margin-top:8px;font-size:15px;font-weight:500}
+.kv-cards{display:flex;flex-direction:column;gap:14px}
+.kv-card{display:flex;align-items:center;justify-content:space-between;gap:16px;height:104px;padding:0 24px 0 28px;border-radius:6px;box-shadow:var(--shadow);color:#fff}
+.kv-card .t{display:flex;flex-direction:column;gap:4px}
+.kv-card .m{font-size:22px;font-weight:700;letter-spacing:.1em;line-height:1.4}
+.kv-card .s{font-family:var(--en);font-size:12px;font-weight:600;letter-spacing:.16em;opacity:.8}
+.kv-card b{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.6);flex:none;transition:background .3s,color .3s}
+.kv-card:hover b{background:#fff;color:var(--navy)}
+.kv-card b svg{width:16px;height:16px}
+.kv-card.c1{background:var(--g-navy);outline:1px solid rgba(255,255,255,.18);outline-offset:-1px}
+.kv-card.c2{background:var(--g-blue)}
+.kv-card.c3{background:var(--g-sky)}
+.kv-scroll{position:absolute;z-index:2;left:40px;bottom:0;width:20px;height:128px;display:flex;flex-direction:column;align-items:center}
+.kv-scroll em{font-style:normal;font-family:var(--en);font-size:11px;font-weight:600;letter-spacing:.2em;writing-mode:vertical-rl;margin-bottom:10px}
+.kv-scroll i{position:relative;flex:1;width:1px;background:rgba(255,255,255,.35);overflow:hidden}
+.kv-scroll i::after{content:"";position:absolute;left:0;top:-40px;width:1px;height:40px;background:#fff;animation:scrollLine 2.2s ease-in-out infinite}
+@keyframes scrollLine{0%{top:-40px}100%{top:100%}}
+@media (max-width:1100px){
+  .kv{height:auto;min-height:0;max-height:none;padding:128px 0 56px}
+  .kv-body{grid-template-columns:1fr;gap:40px}
+  .kv-title{font-size:clamp(44px,11vw,86px)}
+  .kv-desc span{font-size:13px;padding:3px 12px;letter-spacing:.06em}
+  .kv-desc span + br + span{font-size:12px}
+  .kv-scroll{display:none}
+  .kv-card{height:84px;padding:0 18px 0 22px}
+  .kv-card .m{font-size:19px}
+}
+
+/* ---------- 共通 ---------- */
+.sec{padding:120px 0}
+.sec-en{display:block;font-family:var(--en);font-weight:600;font-size:48px;line-height:1.2;letter-spacing:.06em;color:var(--navy)}
+.sec-ja{display:block;font-size:13px;font-weight:700;color:var(--blue);margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:16px;width:260px;height:60px;padding:8px 24px;border-radius:32px;color:#fff;background:var(--g-blue);font-size:14px;font-weight:700;letter-spacing:.08em}
+.btn svg{width:15px;height:15px;flex:none;transition:transform .35s var(--ease)}
+.btn:hover svg{transform:translateX(5px)}
+.btn.navy{background:var(--g-navy)}
+.more{display:inline-flex;align-items:center;gap:10px;font-family:var(--en);font-weight:700;font-size:14px;letter-spacing:.12em;color:var(--navy)}
+.more b{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;transition:transform .35s var(--ease)}
+.more:hover b{transform:translateX(4px)}
+.more svg{width:12px;height:12px}
+.kari{display:inline-block;font-size:11px;font-weight:700;color:#8A5A00;background:#FFF3D6;border-radius:3px;padding:1px 8px;letter-spacing:.06em;vertical-align:middle}
+@media (max-width:860px){.sec{padding:72px 0}.sec-en{font-size:34px}.btn{width:100%;max-width:320px}}
+
+/* ---------- 理念 ---------- */
+.info{padding:120px 0;position:relative;overflow:hidden}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.info-title{position:relative;white-space:nowrap;font-family:var(--en);font-weight:600;font-size:clamp(44px,5.4vw,78px);line-height:1.44;letter-spacing:.05em;color:var(--navy)}
+.info-title .x{display:inline-block;color:var(--blue);font-weight:500;margin:0 .1em}
+.info-title::before{content:"";position:absolute;z-index:-1;left:38%;top:-6%;width:70px;height:112%;background:linear-gradient(180deg,rgba(79,143,203,.22),rgba(79,143,203,.04));transform:skewX(-18deg)}
+.info-text{font-size:20px;font-weight:700;line-height:2;letter-spacing:.08em;color:var(--navy)}
+.info-text small{display:block;font-size:16px;font-weight:400;color:var(--muted);line-height:1.9;margin-top:20px;letter-spacing:.06em}
+.values{list-style:none;margin-top:28px;border-top:1px solid var(--line)}
+.values li{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.values b{font-family:var(--en);font-weight:700;color:var(--blue);letter-spacing:.12em;font-size:13px;padding-top:2px}
+.info .btns{display:flex;gap:18px;flex-wrap:wrap;margin-top:40px}
+@media (max-width:860px){.info{padding:72px 0}.info-grid{grid-template-columns:1fr}.info-text{font-size:17px}.values li{grid-template-columns:1fr;gap:0}}
+
+/* ---------- パートナー帯 ---------- */
+.partners{padding:56px 0 64px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+.partners-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.partners-head h2{font-family:var(--en);font-weight:600;font-size:24px;letter-spacing:.1em;color:var(--navy)}
+.partners-head p{font-size:13px;color:var(--muted)}
+.marquee{position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;width:max-content;gap:20px}
+.plogo{display:flex;align-items:center;gap:10px;height:72px;padding:0 32px;border:1px solid var(--line);border-radius:6px;background:#fff;white-space:nowrap;color:#8A93A5;font-family:var(--en);font-weight:700;font-size:18px;letter-spacing:.06em}
+.plogo i{display:inline-block;width:22px;height:22px;border-radius:5px;background:#C8D0DD}
+.plogo.kg{color:var(--navy);border-color:#B9C6DA}
+.plogo.kg i{background:var(--navy)}
+.plogo small{font-family:var(--ja);font-size:10px;font-weight:500;color:#A0A8B8;margin-left:4px}
+
+/* ---------- NEWS ---------- */
+.news{padding:96px 0 120px}
+.news-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.news-head h2{font-family:var(--en);font-weight:600;font-size:24px;letter-spacing:.1em;color:var(--navy)}
+.news-list{list-style:none;border-top:1px solid var(--line)}
+.news-list a{display:grid;grid-template-columns:1fr 32px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);transition:background .3s}
+.news-list a:hover{background:var(--bg-soft)}
+.news-list time{display:block;font-family:var(--en);font-weight:700;font-size:14px;color:var(--blue);letter-spacing:.1em;margin-bottom:6px}
+.news-list h3{font-size:15px;font-weight:400;line-height:1.6}
+.news-list svg{width:18px;height:18px;color:var(--blue);transition:transform .35s var(--ease)}
+.news-list a:hover svg{transform:translateX(4px)}
+
+/* ---------- SERVICE（4事業） ---------- */
+.service{position:relative;overflow:hidden;background:var(--bg-soft)}
+.loop{position:absolute;left:0;white-space:nowrap;font-family:var(--en);font-weight:700;font-size:96px;line-height:1.2;color:rgba(19,41,75,.05);letter-spacing:.04em;pointer-events:none;user-select:none}
+.loop.l1{top:30%}.loop.l2{top:56%}
+.service .inner{position:relative;z-index:1}
+.svc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.marker{margin:28px 0 0}
+.marker span{display:inline-block;background:var(--navy);color:#fff;font-size:32px;font-weight:700;line-height:1.5;padding:4px 18px;letter-spacing:.1em}
+.marker span + br + span{margin-top:10px}
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:56px}
+.svc{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:6px;box-shadow:0 0 16px rgba(11,26,51,.08);padding:40px 40px 32px;overflow:hidden;isolation:isolate}
+/* ホバー：ネイビーが左から満ちて、文字が白に反転する */
+.svc::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--g-navy);clip-path:inset(0 100% 0 0);transition:clip-path .6s var(--ease)}
+.svc:hover::before{clip-path:inset(0 0 0 0)}
+.svc-top{margin-bottom:16px}
+.svc-top small{display:block;font-family:var(--en);font-weight:700;font-size:12px;letter-spacing:.16em;color:var(--blue);transition:color .4s}
+.svc-top h3{font-size:22px;font-weight:700;letter-spacing:.08em;color:var(--navy);line-height:1.4;margin-top:4px;transition:color .4s}
+.svc p{font-size:15px;color:var(--muted);line-height:1.9;letter-spacing:.05em;transition:color .4s}
+.svc-more{display:inline-flex;align-items:center;gap:12px;margin-top:24px;font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--navy);transition:color .4s}
+.svc-more i{position:relative;display:block;width:28px;height:1px;background:currentColor;transition:width .45s var(--ease)}
+.svc-more i::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:1px;background:currentColor;transform:rotate(35deg);transform-origin:right}
+.svc:hover .svc-top small{color:#9CC2EC}
+.svc:hover .svc-top h3,.svc:hover .svc-more{color:#fff}
+.svc:hover p{color:#CBD5E1}
+.svc:hover .svc-more i{width:48px}
+.svc:hover .num{color:rgba(255,255,255,.1)}
+.svc .num{position:absolute;right:28px;top:20px;font-family:var(--en);font-weight:800;font-size:56px;color:rgba(19,41,75,.06);line-height:1;transition:color .4s}
+@media (max-width:860px){.marker span{font-size:22px;padding:2px 12px}.svc-grid{grid-template-columns:1fr;gap:16px;margin-top:36px}.svc{padding:28px 22px}.svc-top h3{font-size:19px}.svc-more{margin-top:18px}.loop{font-size:56px}}
+
+/* ---------- MESSAGE ---------- */
+.message-grid{display:grid;grid-template-columns:440px 1fr;gap:80px;align-items:center}
+.portrait{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:4/5;background:#C9CDD6}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.portrait::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(0deg,rgba(11,26,51,.35),transparent)}
+.message blockquote{font-size:24px;font-weight:700;line-height:1.9;color:var(--navy);margin:32px 0 20px;letter-spacing:.08em}
+.message .sign{font-size:14px;color:var(--muted);margin-bottom:36px}
+.message .sign b{font-size:18px;color:var(--navy);margin-left:12px;letter-spacing:.14em}
+@media (max-width:860px){.message-grid{grid-template-columns:1fr;gap:32px}.portrait{aspect-ratio:4/4.4}.message blockquote{font-size:19px}}
+
+/* ---------- リンクカード ---------- */
+.links{padding:0 0 120px}
+.link-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.link-card{position:relative;display:flex;align-items:center;justify-content:space-between;padding:48px 40px;border-radius:12px;color:#fff;overflow:hidden}
+.link-card.c1{background:var(--g-navy)}
+.link-card.c2{background:var(--g-blue)}
+.link-card .t{font-size:24px;font-weight:700;letter-spacing:.1em}
+.link-card .t small{display:block;font-family:var(--en);font-size:13px;font-weight:600;opacity:.8;letter-spacing:.14em;margin-bottom:6px}
+.link-card .t span{display:block;font-size:14px;font-weight:400;opacity:.85;margin-top:6px}
+.link-card b{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#fff;color:var(--navy);flex:none;transition:transform .35s var(--ease)}
+.link-card:hover b{transform:translateX(5px)}
+.link-card b svg{width:20px;height:20px}
+@media (max-width:860px){.link-grid{grid-template-columns:1fr;gap:16px}.link-card{padding:32px 24px}.link-card .t{font-size:20px}}
+
+/* ---------- CONTACT ---------- */
+.cta{position:relative;background:var(--g-navy);color:#fff;overflow:hidden}
+.cta::before{content:"";position:absolute;left:-60px;bottom:-40px;width:420px;height:200px;background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(255,255,255,0));transform:skewX(-18deg)}
+.cta-inner{position:relative;display:flex;justify-content:space-between;align-items:center;gap:32px;min-height:300px;padding:48px 0}
+.cta h2{font-family:var(--en);font-weight:600;font-size:56px;letter-spacing:.06em;line-height:1.2}
+.cta p{font-size:13px;font-weight:700;margin-top:10px}
+.cta-btns{display:flex;flex-direction:column;gap:16px}
+.pill{display:inline-flex;align-items:center;justify-content:space-between;gap:20px;min-width:360px;height:64px;padding:8px 30px 8px 32px;border-radius:44px;background:#fff;color:var(--navy);font-size:14px;font-weight:700;letter-spacing:.08em;transition:background-color .3s}
+.pill:hover{background:#E6EEF8}
+.pill svg{width:16px;height:16px;color:var(--blue)}
+@media (max-width:860px){.cta-inner{flex-direction:column;align-items:flex-start;padding:56px 0}.cta h2{font-size:40px}.cta-btns{width:100%}.pill{min-width:0;width:100%}}
+
+/* ---------- フッター ---------- */
+footer{position:relative;overflow:hidden;padding:36px 0 44px}
+.f-logo{display:flex;align-items:center;gap:10px}
+.f-logo .mark{height:34px}.f-logo .word{height:19px}
+.f-tag{height:15px;width:auto;margin-top:12px;opacity:.9}
+.f-nav{display:flex;flex-wrap:wrap;gap:12px 40px;list-style:none;margin:28px 0 20px}
+.f-nav a{font-size:24px;font-weight:700;letter-spacing:.1em;color:var(--navy)}
+.f-nav li.sm a{font-size:15px}
+.f-nav li.sm{align-self:center}
+.f-sub{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12px;color:var(--muted)}
+.f-big{position:absolute;right:-20px;bottom:-24px;font-family:var(--en);font-weight:800;font-size:150px;line-height:1;color:rgba(19,41,75,.05);white-space:nowrap;pointer-events:none}
+@media (max-width:860px){.f-nav a{font-size:18px}.f-big{font-size:72px;bottom:-10px}}
+
+/* ---------- カーソル追従（PCのみ） ---------- */
+.cursor-dot,.cursor-ring{position:fixed;left:0;top:0;z-index:90;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .3s}
+.cursor-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--blue)}
+.cursor-ring{width:36px;height:36px;margin:-18px 0 0 -18px;border:1.5px solid rgba(31,95,174,.55);transition:opacity .3s,width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background-color .3s,border-color .3s}
+.has-cursor .cursor-dot,.has-cursor .cursor-ring{opacity:1}
+.cursor-ring.is-link{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(79,143,203,.12);border-color:rgba(79,143,203,.6)}
+.cursor-ring.on-dark{border-color:rgba(255,255,255,.7)}
+.cursor-dot.on-dark{background:#fff}
+@media (hover:none),(pointer:coarse),(max-width:1023px){.cursor-dot,.cursor-ring{display:none}}
+
+/* ---------- 入場・スクロール表示（Motion 読み込み後のみ隠す） ---------- */
+.motion-ready [data-reveal]{opacity:0}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .motion-ready [data-reveal]{opacity:1}
+  .kv-scroll i::after{animation:none}
+  .cursor-dot,.cursor-ring{display:none}
+  .svc::before,.svc *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="mock-note">
+  <span>デザイン案（A v3）です。事業説明・お知らせの日付は仮です。</span>
+  <span class="sw">メインビジュアル背景：<button type="button" data-kv="a" aria-pressed="true">A グラデーション</button><button type="button" data-kv="b" aria-pressed="false">B 映像</button></span>
+</div>
+
+<header id="hd">
+  <a href="#" class="logo" aria-label="株式会社Re-raise トップ">
+    <img class="mark w" src="assets/logo-mark-white.png" alt="">
+    <img class="word w" src="assets/logo-word-white.png" alt="株式会社Re-raise">
+    <img class="mark c" src="assets/logo-mark.png" alt="">
+    <img class="word c" src="assets/logo-word.png" alt="株式会社Re-raise">
+  </a>
+  <nav class="gnav" id="gnav" aria-label="メインメニュー">
+    <ul>
+      <li><a href="#about">Re-raiseについて</a></li>
+      <li><a href="#philosophy">企業理念</a></li>
+      <li><a href="#service">事業内容</a></li>
+      <li><a href="#message">代表メッセージ</a></li>
+      <li><a href="#company">会社概要</a></li>
+      <li><a href="#news">お知らせ</a></li>
+      <li><a href="#contact">お問い合わせ</a></li>
+    </ul>
+  </nav>
+  <button class="menu-btn" aria-controls="gnav" aria-expanded="false" aria-label="メニューを開く">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</header>
+
+<main>
+  <section class="kv" id="kv" data-bg="a" aria-label="メインビジュアル">
+    <div class="kv-bg"></div>
+    <video class="kv-video" muted loop playsinline preload="none" aria-hidden="true" data-src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260613_180732_a54afbf6-b30d-470e-861f-669871f09f67.mp4"></video>
+    <canvas id="geo" aria-hidden="true"></canvas>
+    <div class="kv-scrim"></div>
+    <div class="inner kv-body">
+      <div>
+        <h1 class="kv-title"><span data-kv-in>RAISE</span><span data-kv-in>THE VALUE</span></h1>
+        <p class="kv-desc" data-kv-in><span>関わるすべての人の価値を、もう一段上へ。</span><br><span>価値を提供し、働く人が価値をつくる会社へ。</span></p>
+      </div>
+      <nav class="kv-cards" aria-label="主なページ">
+        <a href="#about" class="kv-card c1" data-kv-card data-magnet><span class="t"><span class="s">ABOUT US</span><span class="m">Re-raiseについて</span></span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a>
+        <a href="#service" class="kv-card c2" data-kv-card data-magnet><span class="t"><span class="s">SERVICE</span><span class="m">事業内容</span></span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a>
+        <a href="#message" class="kv-card c3" data-kv-card data-magnet><span class="t"><span class="s">MESSAGE</span><span class="m">代表メッセージ</span></span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a>
+      </nav>
+    </div>
+    <div class="kv-scroll" aria-hidden="true"><em>SCROLL</em><i></i></div>
+  </section>
+
+  <!-- 理念 -->
+  <section class="info" id="philosophy">
+    <div class="inner info-grid">
+      <h2 class="info-title" data-reveal>CUSTOMER<br><span class="x">×</span>MEMBER<br><span class="x">×</span>COMPANY</h2>
+      <div id="about" data-reveal>
+        <p class="info-text">お客様、働く仲間、そして会社。<br>関わるすべての人の価値を、<br>もう一段上へ。
+          <small>社名の「Re-raise」は、ポーカーで一度上げられた賭け金に、さらに上乗せすること。現状に満足せず、もう一段価値を高める。その姿勢を、すべての仕事に込めています。</small></p>
+        <ul class="values">
+          <li><b>CUSTOMER</b><span>一人ひとりに合ったサービスを提案し、生活をより豊かに。</span></li>
+          <li><b>MEMBER</b><span>自ら考え、行動し、成長することで自分の価値を高める。</span></li>
+          <li><b>COMPANY</b><span>給与・休日・働きやすさ・成長機会。価値ある環境をつくる。</span></li>
+        </ul>
+        <div class="btns">
+          <a href="#philosophy" class="btn navy" data-magnet>企業理念<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#about" class="btn" data-magnet>Re-raiseについて<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section class="partners" aria-label="パートナー企業">
+    <div class="inner partners-head" data-reveal><h2>PARTNERS</h2><p>パートナー企業（KG partners 以外はデモ表示です。公開時に実際の企業へ差し替えます）</p></div>
+    <div class="marquee">
+      <div class="track" id="ptrack">
+        <span class="plogo kg"><i></i>KG partners</span>
+        <span class="plogo"><i></i>SAMPLE Holdings<small>デモ</small></span>
+        <span class="plogo"><i></i>DEMO Tech<small>デモ</small></span>
+        <span class="plogo"><i></i>EXAMPLE Co.<small>デモ</small></span>
+        <span class="plogo kg"><i></i>KG partners</span>
+        <span class="plogo"><i></i>PLACEHOLDER Inc.<small>デモ</small></span>
+        <span class="plogo"><i></i>MOCK Partners<small>デモ</small></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section class="news" id="news">
+    <div class="inner">
+      <div class="news-head" data-reveal><h2>NEWS</h2><a href="#news" class="more">MORE<b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a></div>
+      <ul class="news-list" data-reveal>
+        <li><a href="#news"><div><time>2026.00.00 <span class="kari">公開日</span></time><h3>ホームページを公開しました</h3></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SERVICE -->
+  <section class="sec service" id="service">
+    <div class="loop l1" aria-hidden="true" data-loop="-1">INSIDE SALES / BPO / PARTNER / ALLIANCE / ONE STEP FURTHER / INSIDE SALES / BPO / PARTNER / ALLIANCE / ONE STEP FURTHER / </div>
+    <div class="loop l2" aria-hidden="true" data-loop="1">FOR CUSTOMERS / FOR MEMBERS / FOR COMPANY / RE-RAISE / FOR CUSTOMERS / FOR MEMBERS / FOR COMPANY / RE-RAISE / </div>
+    <div class="inner">
+      <div class="svc-head">
+        <div data-reveal>
+          <h2><span class="sec-en">SERVICE</span><span class="sec-ja">事業内容</span></h2>
+          <p class="marker"><span>4つの事業で、</span><br><span>価値をもう一段上へ。</span></p>
+        </div>
+        <p data-reveal><span class="kari">説明文は仮</span></p>
+      </div>
+      <div class="svc-grid">
+        <article class="svc" data-reveal data-stagger><span class="num" aria-hidden="true">01</span>
+          <div class="svc-top"><div><small>INSIDE SALES</small><h3>インサイドセールス事業</h3></div></div>
+          <p>電話・メール・オンラインを活用し、見込み顧客へのご案内から商談・ご契約までを担います。電気・ガス・通信など暮らしに身近なサービスを中心に、お客様一人ひとりに合った提案を届けます。</p><span class="svc-more">詳しく見る<i aria-hidden="true"></i></span></article>
+        <article class="svc" data-reveal data-stagger><span class="num" aria-hidden="true">02</span>
+          <div class="svc-top"><div><small>BPO</small><h3>BPO事業</h3></div></div>
+          <p>営業事務やコール業務、データ入力などのバックオフィス業務をお引き受けし、企業が本来注力すべき業務に集中できる環境づくりを支援します。</p><span class="svc-more">詳しく見る<i aria-hidden="true"></i></span></article>
+        <article class="svc" data-reveal data-stagger><span class="num" aria-hidden="true">03</span>
+          <div class="svc-top"><div><small>PARTNER</small><h3>パートナー事業</h3></div></div>
+          <p>商材を持つ企業と販売パートナーをつなぎ、販売網の拡大を支援します。互いの強みを掛け合わせ、成果を上乗せしていく関係を築きます。</p><span class="svc-more">詳しく見る<i aria-hidden="true"></i></span></article>
+        <article class="svc" data-reveal data-stagger><span class="num" aria-hidden="true">04</span>
+          <div class="svc-top"><div><small>ALLIANCE</small><h3>アライアンス事業</h3></div></div>
+          <p>業種を越えた企業との提携により、新しいサービスや価値を共につくります。今後は不動産分野での連携にも取り組んでいきます。</p><span class="svc-more">詳しく見る<i aria-hidden="true"></i></span></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MESSAGE -->
+  <section class="sec message" id="message">
+    <div class="inner message-grid">
+      <figure class="portrait" data-reveal><img src="assets/representative.jpg" alt="代表取締役 田村拓哉" loading="lazy" width="800" height="1200"></figure>
+      <div data-reveal>
+        <h2><span class="sec-en">MESSAGE</span><span class="sec-ja">代表メッセージ</span></h2>
+        <blockquote>自分の力で、どこまで会社を成長させられるか。<br>そして、関わる人たちの人生を、<br>どこまで豊かにできるか。</blockquote>
+        <p class="sign">代表取締役<b>田村 拓哉</b></p>
+        <a href="#message" class="btn navy" data-magnet>メッセージを読む<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- リンクカード -->
+  <section class="links">
+    <div class="inner link-grid">
+      <a href="#company" class="link-card c1" data-reveal data-magnet><span class="t"><small>COMPANY</small>会社概要<span>所在地・設立・事業内容</span></span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a>
+      <a href="#philosophy" class="link-card c2" data-reveal data-magnet><span class="t"><small>PHILOSOPHY</small>企業理念<span>3つの価値を、もう一段上へ</span></span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="cta" id="contact">
+    <div class="inner cta-inner">
+      <div data-reveal><h2>CONTACT</h2><p>お問い合わせ</p></div>
+      <div class="cta-btns" data-reveal>
+        <a href="#contact" class="pill">サービス・業務のご相談<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#contact" class="pill">パートナー・アライアンスのご相談<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#contact" class="pill">採用について<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="company">
+  <div class="inner">
+    <p class="f-logo"><img class="mark" src="assets/logo-mark.png" alt=""><img class="word" src="assets/logo-word.png" alt="株式会社Re-raise"></p>
+    <img class="f-tag" src="assets/logo-tagline.png" alt="価値を提供し、働く人が価値をつくる会社へ。">
+    <ul class="f-nav">
+      <li><a href="#about">Re-raiseについて</a></li><li><a href="#service">事業内容</a></li><li><a href="#message">代表メッセージ</a></li>
+      <li class="sm"><a href="#philosophy">企業理念</a></li><li class="sm"><a href="#company">会社概要</a></li><li class="sm"><a href="#news">お知らせ</a></li><li class="sm"><a href="#contact">お問い合わせ</a></li>
+    </ul>
+    <div class="f-sub"><a href="#privacy">プライバシーポリシー</a><span>© Re-raise Inc.</span></div>
+  </div>
+  <p class="f-big" aria-hidden="true">RAISE THE VALUE</p>
+</footer>
+
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const M = window.Motion;
+  const ease = [0.22, 1, 0.36, 1];
+
+  /* 提案用の帯の高さ → ヘッダー位置 */
+  const note = document.querySelector('.mock-note');
+  const setNote = () => document.documentElement.style.setProperty('--note', note.offsetHeight + 'px');
+  setNote(); addEventListener('resize', setNote);
+
+  /* ヘッダー：スクロールで白背景 */
+  const hd = document.getElementById('hd');
+  const onScroll = () => hd.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* スマホメニュー */
+  const btn = document.querySelector('.menu-btn'), nav = document.getElementById('gnav');
+  btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'メニューを閉じる' : 'メニューを開く'); });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }));
+
+  /* KV背景の切り替え（A: グラデーション / B: 映像） */
+  const kv = document.getElementById('kv'), video = kv.querySelector('.kv-video');
+  const setBg = (v) => {
+    kv.dataset.bg = v;
+    document.querySelectorAll('[data-kv]').forEach(b => b.setAttribute('aria-pressed', b.dataset.kv === v));
+    if (v === 'b') { if (!video.src) video.src = video.dataset.src; if (!reduce) video.play().catch(() => {}); }
+    else video.pause();
+  };
+  document.querySelectorAll('[data-kv]').forEach(b => b.addEventListener('click', () => setBg(b.dataset.kv)));
+  if (new URLSearchParams(location.search).get('kv') === 'b') setBg('b');
+
+  /* 背景の幾何学（ゆっくり動く点と線：つながり＝パートナー・アライアンス） */
+  const cv = document.getElementById('geo'), ctx = cv.getContext('2d');
+  let W, H, pts = [], dpr = Math.min(devicePixelRatio || 1, 2), running = true;
+  const resize = () => {
+    W = kv.clientWidth; H = kv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(70, W * H / 22000));
+    pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18, r: Math.random() * 1.6 + .8 }));
+  };
+  let mx = -9999, my = -9999;
+  kv.addEventListener('pointermove', e => { const r = kv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+  kv.addEventListener('pointerleave', () => { mx = my = -9999; });
+  const draw = () => {
+    ctx.clearRect(0, 0, W, H);
+    for (const p of pts) {
+      if (!reduce) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; }
+    }
+    const L = 150;
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i];
+      for (let j = i + 1; j < pts.length; j++) {
+        const b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < L) { ctx.strokeStyle = `rgba(180,206,236,${(1 - d / L) * .28})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+      }
+      const dm = Math.hypot(a.x - mx, a.y - my);
+      if (dm < 180) { ctx.strokeStyle = `rgba(255,255,255,${(1 - dm / 180) * .35})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mx, my); ctx.stroke(); }
+      ctx.fillStyle = 'rgba(214,228,246,.75)'; ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+    }
+    if (running && !reduce) requestAnimationFrame(draw);
+  };
+  resize(); addEventListener('resize', resize);
+  new IntersectionObserver(([e]) => { const was = running; running = e.isIntersecting; if (running && !was) requestAnimationFrame(draw); }).observe(kv);
+  requestAnimationFrame(draw);
+
+  /* カーソル追従（PCのみ）：点はカーソル位置、輪は毎フレーム少しずつ近づいて常に追い続ける */
+  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {  /* 幅1024px未満ではCSSで非表示 */
+    const dot = document.querySelector('.cursor-dot'), ring = document.querySelector('.cursor-ring');
+    let shown = false, tx = innerWidth / 2, ty = innerHeight / 2, rx = tx, ry = ty, dx = tx, dy = ty;
+    const follow = () => {
+      dx += (tx - dx) * 0.55; dy += (ty - dy) * 0.55;   // 点：ほぼ即座
+      rx += (tx - rx) * 0.16; ry += (ty - ry) * 0.16;   // 輪：なめらかに遅れて追う
+      dot.style.transform = `translate3d(${dx}px,${dy}px,0)`;
+      ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+      requestAnimationFrame(follow);
+    };
+    requestAnimationFrame(follow);
+    addEventListener('pointermove', e => {
+      tx = e.clientX; ty = e.clientY;
+      if (!shown) { document.documentElement.classList.add('has-cursor'); shown = true; rx = dx = tx; ry = dy = ty; }
+      const t = e.target.closest ? e.target : null;
+      ring.classList.toggle('is-link', !!(t && t.closest('a,button')));
+      const dark = !!(t && t.closest('.kv,.cta,header:not(.is-scrolled)'));
+      ring.classList.toggle('on-dark', dark); dot.classList.toggle('on-dark', dark);
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => { document.documentElement.classList.remove('has-cursor'); shown = false; });
+  }
+
+  /* ここから Motion.dev（読み込めなかった場合は、すべて表示されたまま） */
+  if (!M || reduce) return;
+  document.documentElement.classList.add('motion-ready');
+  const { animate, inView, stagger } = M;
+
+  /* KVの入場 */
+  animate('[data-kv-in]', { opacity: [0, 1], y: [24, 0] }, { duration: 0.8, delay: stagger(0.12, { startDelay: 0.15 }), ease });
+  animate('[data-kv-card]', { opacity: [0, 1], x: [32, 0] }, { duration: 0.7, delay: stagger(0.1, { startDelay: 0.45 }), ease });
+
+  /* スクロールで現れる */
+  document.querySelectorAll('[data-reveal]').forEach(el => {
+    inView(el, () => {
+      const i = el.hasAttribute('data-stagger') ? [...el.parentElement.children].indexOf(el) : 0;
+      animate(el, { opacity: [0, 1], y: [28, 0] }, { duration: 0.7, delay: i * 0.1, ease });
+    }, { margin: '0px 0px -10% 0px' });
+  });
+
+  /* パートナー帯（同じ並びを2つにして途切れなく流す） */
+  const track = document.getElementById('ptrack');
+  track.innerHTML += track.innerHTML;
+  const loopAnim = animate(track, { x: ['0%', '-50%'] }, { duration: 45, ease: 'linear', repeat: Infinity });
+  track.addEventListener('pointerenter', () => loopAnim.speed = 0.3);
+  track.addEventListener('pointerleave', () => loopAnim.speed = 1);
+
+  /* 事業セクション背景の英字（とてもゆっくり） */
+  document.querySelectorAll('[data-loop]').forEach(el => {
+    const dir = +el.dataset.loop;
+    animate(el, { x: dir < 0 ? ['0%', '-50%'] : ['-50%', '0%'] }, { duration: 120, ease: 'linear', repeat: Infinity });
+  });
+
+  /* ボタン・カードの吸い付き（ホバー） */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('[data-magnet]').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        animate(el, { x: (e.clientX - r.left - r.width / 2) * 0.08, y: (e.clientY - r.top - r.height / 2) * 0.12 }, { type: 'spring', stiffness: 300, damping: 20 });
+      });
+      el.addEventListener('pointerleave', () => animate(el, { x: 0, y: 0 }, { type: 'spring', stiffness: 300, damping: 20 }));
+    });
+  }
+
+})();
+</script>
+</body>
+</html>
