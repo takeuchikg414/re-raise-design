@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>お問い合わせ｜株式会社Re-raise</title>
+<meta name="description" content="株式会社Re-raiseへのお問い合わせ。サービス・業務のご相談、パートナー・アライアンス、採用について。">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/sub.css">
+</head>
+<body>
+<div class="mock-note"><span>デザイン案（下層ページ）です。【仮】の文章はクライアントのご確認前です。</span></div>
+<header id="hd">
+  <a href="index.html" class="logo" aria-label="株式会社Re-raise トップ">
+    <img class="mark w" src="assets/logo-mark-white.png" alt="">
+    <img class="word w" src="assets/logo-word-white.png" alt="株式会社Re-raise">
+    <img class="mark c" src="assets/logo-mark.png" alt="">
+    <img class="word c" src="assets/logo-word.png" alt="株式会社Re-raise">
+  </a>
+  <nav class="gnav" id="gnav" aria-label="メインメニュー"><ul><li><a href="about.html">Re-raiseについて</a></li><li><a href="philosophy.html">企業理念</a></li><li><a href="service.html">事業内容</a></li><li><a href="message.html">代表メッセージ</a></li><li><a href="company.html">会社概要</a></li><li><a href="news.html">お知らせ</a></li><li><a href="contact.html" aria-current="page">お問い合わせ</a></li></ul></nav>
+  <button class="menu-btn" aria-controls="gnav" aria-expanded="false" aria-label="メニューを開く">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</header>
+<main>
+<section class="page-hero" aria-label="お問い合わせ">
+  <div class="kv-bg"></div><canvas aria-hidden="true"></canvas>
+  <div class="inner"><p class="en" data-hero-in>CONTACT</p><h1 class="ja" data-hero-in>お問い合わせ</h1></div>
+</section>
+<nav class="crumb" aria-label="パンくずリスト"><ol class="inner"><li><a href="index.html">トップ</a></li><li aria-current="page">お問い合わせ</li></ol></nav>
+<section class="sub-sec">
+  <div class="inner form-wrap">
+    <p class="body-l" data-reveal style="margin-bottom:32px">サービス・業務のご相談、パートナー・アライアンスのご相談、採用についてなど、お気軽にお問い合わせください。内容を確認のうえ、担当者よりご連絡いたします。</p>
+    <p class="notice" data-reveal>デザイン確認用のページのため、送信しても実際には送られません。</p>
+    <div class="err-summary" id="errSummary" tabindex="-1" role="alert"><h2>入力内容をご確認ください</h2><ul id="errList"></ul></div>
+    <form id="cform" novalidate data-reveal>
+      <div class="field"><span class="lbl" id="type-l">お問い合わせ種別<span class="req">必須</span></span>
+        <div class="types" role="radiogroup" aria-labelledby="type-l">
+          <label><input type="radio" name="type" value="service" checked>サービス・業務のご相談</label>
+          <label><input type="radio" name="type" value="partner">パートナー・アライアンスのご相談</label>
+          <label><input type="radio" name="type" value="recruit">採用について</label>
+          <label><input type="radio" name="type" value="other">その他</label>
+        </div></div>
+      <div class="field"><label for="f-co">会社名<span class="opt">任意</span></label><div><input type="text" id="f-co" name="company" autocomplete="organization"></div></div>
+      <div class="field" data-required><label for="f-name">お名前<span class="req">必須</span></label><div><input type="text" id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name">お名前を入力してください</p></div></div>
+      <div class="field" data-required data-email><label for="f-mail">メールアドレス<span class="req">必須</span></label><div><input type="email" id="f-mail" name="email" autocomplete="email" inputmode="email" required aria-describedby="e-mail h-mail"><p class="help" id="h-mail">例：info@example.co.jp</p><p class="err" id="e-mail">正しいメールアドレスを入力してください</p></div></div>
+      <div class="field"><label for="f-tel">電話番号<span class="opt">任意</span></label><div><input type="tel" id="f-tel" name="tel" autocomplete="tel" inputmode="tel"><p class="help">ご希望の場合のみ。お電話でのご連絡をご希望でない方は空欄のままで大丈夫です。</p></div></div>
+      <div class="field" data-required><label for="f-msg">お問い合わせ内容<span class="req">必須</span></label><div><textarea id="f-msg" name="message" required aria-describedby="e-msg"></textarea><p class="err" id="e-msg">お問い合わせ内容を入力してください</p></div></div>
+      <label class="agree"><input type="checkbox" id="f-agree" name="agree"><span><a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意する<span class="req">必須</span></span></label>
+      <p class="agree-err" id="e-agree">プライバシーポリシーへの同意が必要です</p>
+      <div class="submit"><button type="submit" class="btn navy" data-magnet>入力内容を送信する<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </form>
+    <div class="done" id="done" tabindex="-1"><h2>お問い合わせありがとうございました</h2><p class="body-l">（デザイン確認用のため、実際には送信されていません）</p></div>
+  </div>
+</section>
+</main>
+<footer id="company">
+  <div class="inner">
+    <p class="f-logo"><img class="mark" src="assets/logo-mark.png" alt=""><img class="word" src="assets/logo-word.png" alt="株式会社Re-raise"></p>
+    <img class="f-tag" src="assets/logo-tagline.png" alt="価値を提供し、働く人が価値をつくる会社へ。">
+    <ul class="f-nav">
+      <li><a href="about.html">Re-raiseについて</a></li><li><a href="service.html">事業内容</a></li><li><a href="message.html">代表メッセージ</a></li>
+      <li class="sm"><a href="philosophy.html">企業理念</a></li><li class="sm"><a href="company.html">会社概要</a></li><li class="sm"><a href="news.html">お知らせ</a></li><li class="sm"><a href="contact.html">お問い合わせ</a></li>
+    </ul>
+    <dl class="f-info"><div><dt>所在地</dt><dd>東京都板橋区双葉町39-11 バロンビル4階</dd></div><div><dt>設立</dt><dd>2026年7月1日</dd></div><div><dt>資本金</dt><dd>100万円</dd></div><div><dt>MAIL</dt><dd><a href="mailto:re-raisemain@re-raise.cloud">re-raisemain@re-raise.cloud</a></dd></div></dl>
+    <div class="f-sub"><a href="privacy.html">プライバシーポリシー</a><span>© Re-raise Inc.</span></div>
+  </div>
+  <p class="f-big" aria-hidden="true">RAISE THE VALUE</p>
+</footer>
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<script src="js/common.js"></script>
+<script>
+(() => {
+  const f = document.getElementById('cform'), sum = document.getElementById('errSummary'), list = document.getElementById('errList');
+  const t = new URLSearchParams(location.search).get('type');
+  if (t) { const r = f.querySelector(`input[name=type][value="${t}"]`); if (r) r.checked = true; }
+  const check = (fld) => {
+    const i = fld.querySelector('input,textarea'); let ok = i.value.trim() !== '';
+    if (ok && fld.hasAttribute('data-email')) ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value.trim());
+    fld.classList.toggle('invalid', !ok); i.setAttribute('aria-invalid', !ok); return ok;
+  };
+  f.querySelectorAll('[data-required] input,[data-required] textarea').forEach(i => i.addEventListener('blur', () => check(i.closest('.field'))));
+  f.addEventListener('submit', e => {
+    e.preventDefault(); list.innerHTML = '';
+    const bad = [...f.querySelectorAll('[data-required]')].filter(x => !check(x));
+    const agree = document.getElementById('f-agree').checked;
+    document.getElementById('e-agree').classList.toggle('show', !agree);
+    bad.forEach(x => { const i = x.querySelector('input,textarea'); list.insertAdjacentHTML('beforeend', `<li><a href="#${i.id}">${x.querySelector('.err').textContent}</a></li>`); });
+    if (!agree) list.insertAdjacentHTML('beforeend', '<li><a href="#f-agree">プライバシーポリシーへの同意が必要です</a></li>');
+    if (bad.length || !agree) { sum.classList.add('show'); sum.focus(); return; }
+    sum.classList.remove('show'); f.style.display = 'none'; const d = document.getElementById('done'); d.classList.add('show'); d.focus();
+  });
+})();
+</script>
+</body>
+</html>
