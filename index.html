@@ -252,6 +252,13 @@ footer{position:relative;overflow:hidden;padding:36px 0 44px}
 .f-big{position:absolute;right:-20px;bottom:-24px;font-family:var(--en);font-weight:800;font-size:150px;line-height:1;color:rgba(19,41,75,.05);white-space:nowrap;pointer-events:none}
 @media (max-width:860px){.f-nav a{font-size:18px}.f-big{font-size:72px;bottom:-10px}}
 
+/* ---------- ホバー（位置は動かさず、明るさ・影・矢印だけで反応） ---------- */
+.kv-card,.link-card{transition:filter .3s ease,box-shadow .3s ease}
+.kv-card:hover{filter:brightness(1.1);box-shadow:0 10px 28px rgba(11,26,51,.32)}
+.link-card:hover{filter:brightness(1.1);box-shadow:0 12px 30px rgba(11,26,51,.22)}
+.btn{transition:filter .3s ease}
+.btn:hover{filter:brightness(1.15)}
+
 /* ---------- カーソル追従（PCのみ） ---------- */
 .cursor-dot,.cursor-ring{position:fixed;left:0;top:0;z-index:90;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .3s}
 .cursor-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--blue)}
@@ -313,9 +320,9 @@ footer{position:relative;overflow:hidden;padding:36px 0 44px}
         <p class="kv-desc" data-kv-in><span>関わるすべての人の価値を、もう一段上へ。</span><br><span>価値を提供し、働く人が価値をつくる会社へ。</span></p>
       </div>
       <nav class="kv-cards" aria-label="主なページ">
-        <a href="about.html" class="kv-card c1" data-kv-card data-magnet><span class="t"><span class="s">ABOUT US</span><span class="m">Re-raiseについて</span></span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a>
-        <a href="service.html" class="kv-card c2" data-kv-card data-magnet><span class="t"><span class="s">SERVICE</span><span class="m">事業内容</span></span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a>
-        <a href="message.html" class="kv-card c3" data-kv-card data-magnet><span class="t"><span class="s">MESSAGE</span><span class="m">代表メッセージ</span></span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a>
+        <a href="about.html" class="kv-card c1" data-kv-card><span class="t"><span class="s">ABOUT US</span><span class="m">Re-raiseについて</span></span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a>
+        <a href="service.html" class="kv-card c2" data-kv-card><span class="t"><span class="s">SERVICE</span><span class="m">事業内容</span></span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a>
+        <a href="message.html" class="kv-card c3" data-kv-card><span class="t"><span class="s">MESSAGE</span><span class="m">代表メッセージ</span></span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a>
       </nav>
     </div>
     <div class="kv-scroll" aria-hidden="true"><em>SCROLL</em><i></i></div>
@@ -334,8 +341,8 @@ footer{position:relative;overflow:hidden;padding:36px 0 44px}
           <li><b>COMPANY</b><span>給与・休日・働きやすさ・成長機会。価値ある環境をつくる。</span></li>
         </ul>
         <div class="btns">
-          <a href="philosophy.html" class="btn navy" data-magnet>企業理念<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a href="about.html" class="btn" data-magnet>Re-raiseについて<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="philosophy.html" class="btn navy">企業理念<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="about.html" class="btn">Re-raiseについて<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
     </div>
@@ -404,7 +411,7 @@ footer{position:relative;overflow:hidden;padding:36px 0 44px}
         <h2><span class="sec-en">MESSAGE</span><span class="sec-ja">代表メッセージ</span></h2>
         <blockquote>自分の力で、どこまで会社を成長させられるか。<br>そして、関わる人たちの人生を、<br>どこまで豊かにできるか。</blockquote>
         <p class="sign">代表取締役<b>田村 拓也</b></p>
-        <a href="message.html" class="btn navy" data-magnet>メッセージを読む<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="message.html" class="btn navy">メッセージを読む<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
   </section>
@@ -412,8 +419,8 @@ footer{position:relative;overflow:hidden;padding:36px 0 44px}
   <!-- リンクカード -->
   <section class="links">
     <div class="inner link-grid">
-      <a href="company.html" class="link-card c1" data-reveal data-magnet><span class="t"><small>COMPANY</small>会社概要<span>所在地・設立・事業内容</span></span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a>
-      <a href="philosophy.html" class="link-card c2" data-reveal data-magnet><span class="t"><small>PHILOSOPHY</small>企業理念<span>3つの価値を、もう一段上へ</span></span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a>
+      <a href="company.html" class="link-card c1" data-reveal><span class="t"><small>COMPANY</small>会社概要<span>所在地・設立・事業内容</span></span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a>
+      <a href="philosophy.html" class="link-card c2" data-reveal><span class="t"><small>PHILOSOPHY</small>企業理念<span>3つの価値を、もう一段上へ</span></span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a>
     </div>
   </section>
 
@@ -559,16 +566,6 @@ footer{position:relative;overflow:hidden;padding:36px 0 44px}
     animate(el, { x: dir < 0 ? ['0%', '-50%'] : ['-50%', '0%'] }, { duration: 120, ease: 'linear', repeat: Infinity });
   });
 
-  /* ボタン・カードの吸い付き（ホバー） */
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.querySelectorAll('[data-magnet]').forEach(el => {
-      el.addEventListener('pointermove', e => {
-        const r = el.getBoundingClientRect();
-        animate(el, { x: (e.clientX - r.left - r.width / 2) * 0.08, y: (e.clientY - r.top - r.height / 2) * 0.12 }, { type: 'spring', stiffness: 300, damping: 20 });
-      });
-      el.addEventListener('pointerleave', () => animate(el, { x: 0, y: 0 }, { type: 'spring', stiffness: 300, damping: 20 }));
-    });
-  }
 
 })();
 </script>

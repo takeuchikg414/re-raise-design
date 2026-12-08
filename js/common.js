@@ -91,13 +91,4 @@
     }, { margin: '0px 0px -10% 0px' });
   });
 
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    $$('[data-magnet]').forEach(el => {
-      el.addEventListener('pointermove', e => {
-        const r = el.getBoundingClientRect();
-        animate(el, { x: (e.clientX - r.left - r.width / 2) * 0.08, y: (e.clientY - r.top - r.height / 2) * 0.12 }, { type: 'spring', stiffness: 300, damping: 20 });
-      });
-      el.addEventListener('pointerleave', () => animate(el, { x: 0, y: 0 }, { type: 'spring', stiffness: 300, damping: 20 }));
-    });
-  }
 })();
