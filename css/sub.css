@@ -22,6 +22,10 @@
 .sub-sec.soft{background:var(--bg-soft)}
 .sub-head{margin-bottom:48px}
 .lead-l{font-size:30px;font-weight:700;line-height:1.75;letter-spacing:.08em;color:var(--navy)}
+/* 2行を段違いに置き、少し中央へ寄せる見出し */
+.lead-stagger{padding-left:clamp(16px,5vw,72px)}
+.lead-stagger span{display:block}
+.lead-stagger .l2{padding-left:2em}
 .body-l{font-size:16px;line-height:2.1;letter-spacing:.06em;color:var(--text)}
 .body-l + .body-l{margin-top:1.4em}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
