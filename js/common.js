@@ -87,7 +87,7 @@
   /* 社名の由来：チップが上から落ちて BET → RAISE → RE-RAISE の順に積み上がる（1回だけ） */
   const chips = $('.chips');
   if (chips) {
-    const items = $$('.chip, .chip-r', chips);
+    const items = $$('.chip', chips);
     items.forEach(c => { c.style.opacity = 0; });
     inView(chips, () => {
       animate(items, { opacity: [0, 1], y: [-56, 0] }, { duration: 0.35, delay: stagger(0.09), ease: [0.33, 1, 0.68, 1] });

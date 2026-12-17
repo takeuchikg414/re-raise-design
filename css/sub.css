@@ -36,7 +36,6 @@
 .s1 .chip{--c1:#7BAEDD;--c2:#4F8FCB}
 .s2 .chip{--c1:#3B7DC8;--c2:#1F5FAE}
 .s3 .chip{--c1:#2A4A80;--c2:#13294B}
-.chip-r{position:absolute;top:2px;left:50%;width:26%;transform:translateX(-50%)}
 .stack p{margin-top:18px;font-family:var(--en);font-weight:700;font-size:18px;letter-spacing:.1em;color:var(--navy)}
 .stack small{display:block;font-family:var(--ja);font-weight:500;font-size:12px;letter-spacing:.06em;color:var(--muted);margin-top:4px}
 @media (max-width:600px){.chips{gap:14px}.stack p{font-size:14px}.stack small{font-size:11px}}
