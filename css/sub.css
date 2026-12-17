@@ -28,14 +28,18 @@
 @media (max-width:860px){.sub-sec{padding:72px 0}.sub-head{margin-bottom:32px}.lead-l{font-size:21px}.two{grid-template-columns:1fr;gap:32px}}
 
 /* ---------- 社名の由来（BET → RAISE → RE-RAISE） ---------- */
-.steps3{display:flex;align-items:flex-end;gap:16px;margin:8px 0 32px}
-.steps3 div{flex:1;border-radius:6px;padding:20px 18px;color:#fff;font-family:var(--en);font-weight:700;letter-spacing:.1em;font-size:18px}
-.steps3 small{display:block;font-family:var(--ja);font-weight:500;font-size:12px;letter-spacing:.06em;opacity:.85;margin-top:6px}
-.steps3 .s1{background:var(--g-sky);height:120px}
-.steps3 .s2{background:var(--g-blue);height:160px}
-.steps3 .s3{background:var(--g-navy);height:200px}
-.steps3 div{display:flex;flex-direction:column;justify-content:flex-end}
-@media (max-width:600px){.steps3{gap:8px}.steps3 div{font-size:14px;padding:14px 10px}.steps3 .s1{height:96px}.steps3 .s2{height:128px}.steps3 .s3{height:160px}}
+.chips{display:flex;align-items:flex-end;justify-content:center;gap:28px;margin:8px 0 32px}
+.stack{flex:1;max-width:150px;text-align:center}
+.pile{position:relative;display:flex;flex-direction:column-reverse;align-items:center}
+.chip{display:block;width:100%;height:auto;margin-bottom:-23.3%} /* 28/120：チップ幅に比例して重ねる */
+.pile .chip:first-child{margin-bottom:0}
+.s1 .chip{--c1:#7BAEDD;--c2:#4F8FCB}
+.s2 .chip{--c1:#3B7DC8;--c2:#1F5FAE}
+.s3 .chip{--c1:#2A4A80;--c2:#13294B}
+.chip-r{position:absolute;top:2px;left:50%;width:26%;transform:translateX(-50%)}
+.stack p{margin-top:18px;font-family:var(--en);font-weight:700;font-size:18px;letter-spacing:.1em;color:var(--navy)}
+.stack small{display:block;font-family:var(--ja);font-weight:500;font-size:12px;letter-spacing:.06em;color:var(--muted);margin-top:4px}
+@media (max-width:600px){.chips{gap:14px}.stack p{font-size:14px}.stack small{font-size:11px}}
 
 /* ---------- 番号付きの3項目 ---------- */
 .point-list{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
