@@ -32,7 +32,8 @@
 @media (max-width:860px){.sub-sec{padding:72px 0}.sub-head{margin-bottom:32px}.lead-l{font-size:21px}.two{grid-template-columns:1fr;gap:32px}}
 
 /* ---------- 社名の由来（BET → RAISE → RE-RAISE） ---------- */
-.chips{display:flex;align-items:flex-end;justify-content:center;gap:28px;margin:8px 0 32px}
+.chips{display:flex;align-items:flex-end;justify-content:center;gap:28px;max-width:440px;margin:0 auto}
+.two > div:has(> .chips){align-self:center;padding-top:48px} /* 文章の高さの中央あたりに置く */
 .stack{flex:1;max-width:150px;text-align:center}
 .pile{position:relative;display:flex;flex-direction:column-reverse;align-items:center}
 .chip{display:block;width:100%;height:auto;margin-bottom:-23.3%} /* 28/120：チップ幅に比例して重ねる */
