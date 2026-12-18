@@ -58,7 +58,7 @@
 .statement .en{display:block;font-family:var(--en);font-weight:600;font-size:14px;letter-spacing:.24em;color:var(--blue);margin-bottom:24px}
 .statement p{font-size:44px;font-weight:700;line-height:1.6;letter-spacing:.1em;color:var(--navy)}
 .statement p span{display:inline-block}
-@media (max-width:860px){.statement p{font-size:26px}}
+@media (max-width:860px){.statement p{font-size:clamp(18px,5.6vw,26px)}}
 
 /* ---------- 理念：3つの価値（横長の行） ---------- */
 .value-rows{border-top:1px solid var(--navy)}
