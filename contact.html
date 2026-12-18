@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>お問い合わせ｜株式会社Re-raise</title>
 <meta name="description" content="株式会社Re-raiseへのお問い合わせ。サービス・業務のご相談、パートナー・アライアンス、採用について。">
 <script>document.documentElement.classList.add('js')</script>
@@ -12,9 +12,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/common.css">
 <link rel="stylesheet" href="css/sub.css">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="株式会社Re-raise">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="お問い合わせ｜株式会社Re-raise">
+<meta property="og:description" content="株式会社Re-raiseへのお問い合わせ。サービス・業務のご相談、パートナー・アライアンス、採用について。">
+<meta property="og:url" content="https://takeuchikg414.github.io/re-raise-design/contact.html">
+<meta property="og:image" content="https://takeuchikg414.github.io/re-raise-design/assets/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<div class="mock-note"><span>デザイン案（下層ページ）です。【仮】の文章はクライアントのご確認前です。</span></div>
 <header id="hd">
   <a href="index.html" class="logo" aria-label="株式会社Re-raise トップ">
     <img class="mark w" src="assets/logo-mark-white.png" alt="">
@@ -36,7 +45,7 @@
 <section class="sub-sec">
   <div class="inner form-wrap">
     <p class="body-l" data-reveal style="margin-bottom:32px">サービス・業務のご相談、パートナー・アライアンスのご相談、採用についてなど、お気軽にお問い合わせください。内容を確認のうえ、担当者よりご連絡いたします。</p>
-    <p class="notice" data-reveal>デザイン確認用のページのため、送信しても実際には送られません。</p>
+    <p class="notice">確認用のページのため、送信してもメールは届きません。公開後は送信できます。</p>
     <div class="err-summary" id="errSummary" tabindex="-1" role="alert"><h2>入力内容をご確認ください</h2><ul id="errList"></ul></div>
     <form id="cform" novalidate data-reveal>
       <div class="field"><span class="lbl" id="type-l">お問い合わせ種別<span class="req">必須</span></span>
@@ -53,9 +62,10 @@
       <div class="field" data-required><label for="f-msg">お問い合わせ内容<span class="req">必須</span></label><div><textarea id="f-msg" name="message" required aria-describedby="e-msg"></textarea><p class="err" id="e-msg">お問い合わせ内容を入力してください</p></div></div>
       <label class="agree"><input type="checkbox" id="f-agree" name="agree"><span><a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意する<span class="req">必須</span></span></label>
       <p class="agree-err" id="e-agree">プライバシーポリシーへの同意が必要です</p>
+      <div style="position:absolute;left:-9999px" aria-hidden="true"><label>この欄は空のままにしてください<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="submit"><button type="submit" class="btn navy">入力内容を送信する<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
     </form>
-    <div class="done" id="done" tabindex="-1"><h2>お問い合わせありがとうございました</h2><p class="body-l">（デザイン確認用のため、実際には送信されていません）</p></div>
+    <div class="done" id="done" tabindex="-1"><h2>お問い合わせありがとうございました</h2><p class="body-l">ご入力のメールアドレスに、受付の確認メールをお送りしました。内容を確認のうえ、担当者よりご連絡いたします。<br>確認メールが届かない場合は、迷惑メールフォルダをご確認ください。</p></div>
   </div>
 </section>
 </main>
@@ -74,7 +84,7 @@
 </footer>
 <div class="cursor-ring" aria-hidden="true"></div>
 <div class="cursor-dot" aria-hidden="true"></div>
-<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<script src="js/motion.js"></script>
 <script src="js/common.js"></script>
 <script>
 (() => {
@@ -87,7 +97,7 @@
     fld.classList.toggle('invalid', !ok); i.setAttribute('aria-invalid', !ok); return ok;
   };
   f.querySelectorAll('[data-required] input,[data-required] textarea').forEach(i => i.addEventListener('blur', () => check(i.closest('.field'))));
-  f.addEventListener('submit', e => {
+  f.addEventListener('submit', async e => {
     e.preventDefault(); list.innerHTML = '';
     const bad = [...f.querySelectorAll('[data-required]')].filter(x => !check(x));
     const agree = document.getElementById('f-agree').checked;
@@ -95,7 +105,8 @@
     bad.forEach(x => { const i = x.querySelector('input,textarea'); list.insertAdjacentHTML('beforeend', `<li><a href="#${i.id}">${x.querySelector('.err').textContent}</a></li>`); });
     if (!agree) list.insertAdjacentHTML('beforeend', '<li><a href="#f-agree">プライバシーポリシーへの同意が必要です</a></li>');
     if (bad.length || !agree) { sum.classList.add('show'); sum.focus(); return; }
-    sum.classList.remove('show'); f.style.display = 'none'; const d = document.getElementById('done'); d.classList.add('show'); d.focus();
+    sum.classList.remove('show');
+    f.style.display = 'none'; const d = document.getElementById('done'); d.classList.add('show'); d.focus();
   });
 })();
 </script>

@@ -40,7 +40,7 @@ img{display:block;max-width:100%}
 .mock-note button[aria-pressed="true"]{background:#fff;color:var(--navy)}
 
 /* ---------- ヘッダー ---------- */
-header{position:fixed;top:var(--note,30px);left:0;right:0;z-index:50;height:88px;padding:0 30px;display:flex;align-items:center;justify-content:space-between;color:#fff;transition:background .3s,color .3s,top .3s}
+header{position:fixed;top:0px;left:0;right:0;z-index:50;height:88px;padding:0 30px;display:flex;align-items:center;justify-content:space-between;color:#fff;transition:background .3s,color .3s,top .3s}
 header.is-scrolled{top:0;background:rgba(255,255,255,.9);color:var(--text);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(11,26,51,.06)}
 .logo{display:flex;align-items:center;gap:10px}
 .logo .mark{height:38px;width:auto}
