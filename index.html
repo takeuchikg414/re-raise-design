@@ -151,12 +151,9 @@ header.is-scrolled .logo .c{display:block}
 .partners-head h2{font-family:var(--en);font-weight:600;font-size:24px;letter-spacing:.1em;color:var(--navy)}
 .partners-head p{font-size:13px;color:var(--muted)}
 .marquee{position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.track{display:flex;width:max-content;gap:20px}
-.plogo{display:flex;align-items:center;gap:10px;height:72px;padding:0 32px;border:1px solid var(--line);border-radius:6px;background:#fff;white-space:nowrap;color:#8A93A5;font-family:var(--en);font-weight:700;font-size:18px;letter-spacing:.06em}
-.plogo i{display:inline-block;width:22px;height:22px;border-radius:5px;background:#C8D0DD}
-.plogo.kg{color:var(--navy);border-color:#B9C6DA}
-.plogo.kg i{background:var(--navy)}
-.plogo small{font-family:var(--ja);font-size:10px;font-weight:500;color:#A0A8B8;margin-left:4px}
+.track{display:flex;width:max-content}
+.plogo{display:flex;align-items:center;justify-content:center;height:88px;margin-right:20px;padding:0 32px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.plogo img{width:auto;max-width:none}
 
 /* ---------- NEWS ---------- */
 .news{padding:96px 0 120px}
@@ -287,7 +284,7 @@ footer{position:relative;overflow:hidden;padding:36px 0 44px}
 </head>
 <body>
 <div class="mock-note">
-  <span>デザイン案（A v4）です。事業説明・お知らせの日付・パートナー企業名（KG partners以外）は仮です。</span>
+  <span>デザイン案（A v4）です。事業説明・お知らせの日付は仮です。</span>
 </div>
 
 <header id="hd">
@@ -355,16 +352,21 @@ footer{position:relative;overflow:hidden;padding:36px 0 44px}
 
   <!-- PARTNERS -->
   <section class="partners" aria-label="パートナー企業">
-    <div class="inner partners-head" data-reveal><h2>PARTNERS</h2><p>パートナー企業（KG partners 以外はデモ表示です。公開時に実際の企業へ差し替えます）</p></div>
+    <div class="inner partners-head" data-reveal><h2>PARTNERS</h2><p>パートナー企業</p></div>
     <div class="marquee">
       <div class="track" id="ptrack">
-        <span class="plogo kg"><i></i>KG partners</span>
-        <span class="plogo"><i></i>SAMPLE Holdings<small>デモ</small></span>
-        <span class="plogo"><i></i>DEMO Tech<small>デモ</small></span>
-        <span class="plogo"><i></i>EXAMPLE Co.<small>デモ</small></span>
-        <span class="plogo kg"><i></i>KG partners</span>
-        <span class="plogo"><i></i>PLACEHOLDER Inc.<small>デモ</small></span>
-        <span class="plogo"><i></i>MOCK Partners<small>デモ</small></span>
+        <span class="plogo"><img src="assets/partners/yokoo.webp" alt="合同会社Yokoo" width="1024" height="576" style="height:64px"></span>
+        <span class="plogo"><img src="assets/partners/mediaservice.png" alt="株式会社メディアサービス" width="278" height="52" style="height:30px"></span>
+        <span class="plogo"><img src="assets/partners/kgpartners.png" alt="株式会社KGpartners" width="428" height="96" style="height:36px"></span>
+        <span class="plogo" aria-hidden="true"><img src="assets/partners/yokoo.webp" alt="" width="1024" height="576" style="height:64px"></span>
+        <span class="plogo" aria-hidden="true"><img src="assets/partners/mediaservice.png" alt="" width="278" height="52" style="height:30px"></span>
+        <span class="plogo" aria-hidden="true"><img src="assets/partners/kgpartners.png" alt="" width="428" height="96" style="height:36px"></span>
+        <span class="plogo" aria-hidden="true"><img src="assets/partners/yokoo.webp" alt="" width="1024" height="576" style="height:64px"></span>
+        <span class="plogo" aria-hidden="true"><img src="assets/partners/mediaservice.png" alt="" width="278" height="52" style="height:30px"></span>
+        <span class="plogo" aria-hidden="true"><img src="assets/partners/kgpartners.png" alt="" width="428" height="96" style="height:36px"></span>
+        <span class="plogo" aria-hidden="true"><img src="assets/partners/yokoo.webp" alt="" width="1024" height="576" style="height:64px"></span>
+        <span class="plogo" aria-hidden="true"><img src="assets/partners/mediaservice.png" alt="" width="278" height="52" style="height:30px"></span>
+        <span class="plogo" aria-hidden="true"><img src="assets/partners/kgpartners.png" alt="" width="428" height="96" style="height:36px"></span>
       </div>
     </div>
   </section>
@@ -562,7 +564,7 @@ footer{position:relative;overflow:hidden;padding:36px 0 44px}
   /* パートナー帯（同じ並びを2つにして途切れなく流す） */
   const track = document.getElementById('ptrack');
   track.innerHTML += track.innerHTML;
-  const loopAnim = animate(track, { x: ['0%', '-50%'] }, { duration: 45, ease: 'linear', repeat: Infinity });
+  const loopAnim = animate(track, { x: ['0%', '-50%'] }, { duration: 80, ease: 'linear', repeat: Infinity });
   track.addEventListener('pointerenter', () => loopAnim.speed = 0.3);
   track.addEventListener('pointerleave', () => loopAnim.speed = 1);
 
